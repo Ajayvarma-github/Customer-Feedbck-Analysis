@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Feedback NLP - Academic Project</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Customer Feedback Analysis and Business Insight Extraction Using NLP</h1>
+      <p class="subtitle">Flask + NLTK + Scikit-learn | Final Year / Mini Project Demo</p>
+    </header>
+
+    <section class="card">
+      <h2>Input Collection</h2>
+      <textarea id="feedback" placeholder="Enter customer feedback here..."></textarea>
+      <div class="actions">
+        <button id="analyzeBtn">Analyze Feedback</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>Preprocessing Output</h2>
+        <div class="kv">
+          <div class="k">Cleaned Text</div>
+          <div class="v" id="cleanedText">-</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Sentiment Analysis (VADER)</h2>
+        <div class="kv">
+          <div class="k">Sentiment Label</div>
+          <div class="v" id="sentimentLabel">-</div>
+        </div>
+        <div class="kv">
+          <div class="k">Scores</div>
+          <pre class="pre" id="sentimentScores">-</pre>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Keyword Extraction (Term Frequency)</h2>
+        <ul id="keywords" class="list"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Topic Modeling (LDA)</h2>
+        <div id="topics" class="topics">-</div>
+      </div>
+
+      <div class="card">
+        <h2>Aspect-based Opinion Mining</h2>
+        <div id="aspects" class="aspects">-</div>
+      </div>
+
+      <div class="card">
+        <h2>Business Insight Extraction</h2>
+        <div class="kv">
+          <div class="k">Summary</div>
+          <div class="v" id="insightSummary">-</div>
+        </div>
+        <div class="split">
+          <div>
+            <h3>Strengths</h3>
+            <ul id="strengths" class="list"></ul>
+          </div>
+          <div>
+            <h3>Issues</h3>
+            <ul id="issues" class="list"></ul>
+          </div>
+        </div>
+        <h3>Recommended Actions</h3>
+        <ul id="actions" class="list"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Visualization</h2>
+        <p class="note">Sentiment distribution for the provided input.</p>
+        <img id="sentimentPlot" class="plot" alt="Sentiment Distribution Plot" />
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Academic NLP Pipeline: preprocessing → sentiment → keywords → topics → aspects → insights → visualization</p>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

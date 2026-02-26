@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Feedback NLP - Academic Project</title>
+  <meta name="color-scheme" content="light" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="container topbarInner">
+        <div class="brand">
+          <div class="brandMark">CF</div>
+          <div class="brandText">
+            <div class="brandTitle">Customer Feedback NLP</div>
+            <div class="brandSub">Sentiment • Topics • Aspects • Insights</div>
+          </div>
+        </div>
+        <div class="pill">Backend: Flask API</div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <h1>Analyze customer feedback and extract business insights</h1>
+        <p class="subtitle">Paste feedback text and get an end-to-end academic NLP pipeline output with clean, readable results.</p>
+      </section>
+
+      <section class="card inputCard">
+        <div class="cardHeader">
+          <div>
+            <h2>Input</h2>
+            <p class="muted">Enter a short or long customer feedback message.</p>
+          </div>
+          <button id="analyzeBtn" class="btnPrimary" type="button">
+            <span class="btnLabel">Analyze</span>
+            <span class="btnSpinner" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <textarea id="feedback" placeholder="Example: Delivery was late, but the product quality is excellent and support was helpful..."></textarea>
+        <div id="status" class="alert" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>Preprocessing</h2>
+            <div class="tag">Cleaned text</div>
+          </div>
+          <div class="monoBlock" id="cleanedText">-</div>
+        </div>
+
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>Sentiment (VADER)</h2>
+            <div class="tag">Polarity</div>
+          </div>
+          <div class="kvRow">
+            <div class="k">Label</div>
+            <div class="v" id="sentimentLabel">-</div>
+          </div>
+          <div class="kvRow">
+            <div class="k">Scores</div>
+            <pre class="pre" id="sentimentScores">-</pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>Keywords</h2>
+            <div class="tag">Term frequency</div>
+          </div>
+          <ul id="keywords" class="list"></ul>
+        </div>
+
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>Topics (LDA)</h2>
+            <div class="tag">Top words</div>
+          </div>
+          <div id="topics" class="topics">-</div>
+        </div>
+
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>Aspects</h2>
+            <div class="tag">Opinion mining</div>
+          </div>
+          <div id="aspects" class="aspects">-</div>
+        </div>
+
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>Business Insights</h2>
+            <div class="tag">Actionable summary</div>
+          </div>
+          <div class="kvRow">
+            <div class="k">Summary</div>
+            <div class="v" id="insightSummary">-</div>
+          </div>
+          <div class="split">
+            <div>
+              <h3>Strengths</h3>
+              <ul id="strengths" class="list"></ul>
+            </div>
+            <div>
+              <h3>Issues</h3>
+              <ul id="issues" class="list"></ul>
+            </div>
+          </div>
+          <h3>Recommended Actions</h3>
+          <ul id="actions" class="list"></ul>
+        </div>
+
+        <div class="card">
+          <div class="sectionTitle">
+            <h2>Visualization</h2>
+            <div class="tag">Sentiment</div>
+          </div>
+          <p class="note">Sentiment distribution for the provided input.</p>
+          <img id="sentimentPlot" class="plot" alt="Sentiment Distribution Plot" />
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footerInner">
+        <p>Academic NLP Pipeline: preprocessing → sentiment → keywords → topics → aspects → insights → visualization</p>
+        <p class="muted">Tip: Longer feedback generally yields better topic and aspect extraction.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
